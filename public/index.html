@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Telegram AutoChat UI</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fira+Code&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation / Control Panel -->
+        <aside class="sidebar">
+            <h1 class="logo">
+                <span class="logo-icon">🚀</span> AutoChat
+            </h1>
+
+            <div class="stats-card">
+                <div class="stat-item">
+                    <span class="stat-label">Total Akun</span>
+                    <span class="stat-value" id="totalAccounts">0</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Status</span>
+                    <span class="stat-value status-idle" id="botStatus">Idle</span>
+                </div>
+            </div>
+
+            <div class="menu-section">
+                <h3>Main Menu</h3>
+                <button class="btn btn-primary" id="btnLoop">
+                    ▶️ Mulai Loop Chat
+                </button>
+                <button class="btn btn-secondary" id="btnStartBot">
+                    🚀 Kirim Refferal / Start Bot
+                </button>
+                <div class="divider"></div>
+                <button class="btn btn-outline" id="btnAddAccount">
+                    ➕ Tambah Akun Baru
+                </button>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main class="main-content">
+            <header class="top-bar">
+                <h2>Terminal Logger</h2>
+                <button class="btn btn-outline btn-sm" id="btnClearLog">Bersihkan Log</button>
+            </header>
+
+            <div class="terminal-container">
+                <div class="terminal" id="terminal">
+                    <!-- Logs will be injected here -->
+                    <div class="log-line info">Dashboard Web Initialized. Menunggu koneksi server...</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal for Adding Account (OTP Flow) -->
+    <div class="modal-overlay" id="modalOverlay">
+        <div class="modal">
+            <h3 id="modalTitle">Tambah Akun Telegram</h3>
+            <p id="modalDesc" class="text-sm">Masukkan nomor HP lengkap dengan kode negara (+62..)</p>
+            
+            <input type="text" id="modalInput" class="custom-input" placeholder="+628xxxx">
+            
+            <div class="modal-actions">
+                <button class="btn btn-outline" id="btnModalCancel">Batal</button>
+                <button class="btn btn-primary" id="btnModalSubmit">Lanjut</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
